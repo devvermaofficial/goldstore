@@ -1,0 +1,20 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout - NLPLV Gold{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Place Order</button>
+</form>
+
+<h2>Your Cart</h2>
+<ul>
+  {% for item in cart_items %}
+    <li>{{ item.product.name }} - Qty: {{ item.quantity }} - ₹{{ item.subtotal }}</li>
+  {% endfor %}
+</ul>
+<p><strong>Total: ₹{{ total }}</strong></p>
+{% endblock %}

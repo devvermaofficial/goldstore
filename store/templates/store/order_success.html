@@ -1,0 +1,13 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Your Order{% endblock %}
+
+{% block content %}
+
+<h1>Order Placed Successfully!</h1>
+<p>Thank you, {{ order.customer_name }}!</p>
+<p>Your order has been received. We will contact you at {{ order.customer_phone }} for delivery to:</p>
+<p>{{ order.customer_address }}</p>
+<a href="{% url 'store:product_list' %}">Continue Shopping</a>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+
+<h1>Your Cart</h1>
+<ul>
+  {% for item in cart_items %}
+    <li>
+      {{ item.product.name }} - Qty: {{ item.quantity }} - Subtotal: ₹{{ item.subtotal }}
+      <a href="{% url 'store:cart_remove' item.product.id %}">Remove</a>
+    </li>
+  {% empty %}
+    <li>Your cart is empty.</li>
+  {% endfor %}
+</ul>
+<p>Total: ₹{{ total }}</p>
+<a href="{% url 'store:product_list' %}">Continue Shopping</a>
+
+{% if cart_items %}
+  <a href="{% url 'store:checkout' %}" style="
+    display:inline-block;
+    background:#b88909;
+    color:#fff;
+    padding:10px 25px;
+    border-radius:5px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-top:18px;">
+    Proceed to Checkout
+  </a>
+{% endif %}
+
+{% endblock %}

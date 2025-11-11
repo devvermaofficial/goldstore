@@ -1,0 +1,51 @@
+{% extends 'store/base.html' %}
+
+{% block title %}
+  {% if category %}{{ category.name }}{% else %}All Products{% endif %} - Sublime Gold
+{% endblock %}
+
+{% block content %}
+<h1>{% if category %}{{ category.name }}{% else %}All Products{% endif %}</h1>
+
+<div class="product-grid" style="
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 24px;">
+  {% for product in products %}
+    <div class="product-card" style="
+      border: 1px solid #ccc; 
+      padding: 16px; 
+      width: 220px;
+      text-align: center; 
+      box-shadow: 2px 2px 8px #eee;
+      border-radius: 7px; 
+      background: #fafafa;">
+      <a href="{% url 'store:product_detail' product.id %}" class="product-link" style="color:#1a4e8a; text-decoration:none; font-weight:500;">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 180px; border-radius: 5px; height: auto;">
+        <div class="product-title" style="font-size: 1.1em; margin: 12px 0 6px 0; color: #333;">{{ product.name }}</div>
+      </a>
+      <div class="product-details" style="font-size: 0.9em; color: #666; margin-bottom: 8px;">{{ product.weight }} g</div>
+      <div class="product-price" style="font-weight: bold; color: #b88909; font-size: 1.05em; margin-bottom: 12px;">₹{{ product.price }}</div>
+
+      <form action="{% url 'store:cart_add' product.id %}" method="post" style="margin-top:12px;">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width:40px;">
+        <button type="submit" style="
+          background: #218838;
+          color: #fff;
+          border: none;
+          border-radius: 3px;
+          padding: 5px 11px;
+          font-size: 0.98em;
+          cursor: pointer;">Add to Cart</button>
+      </form>
+    </div>
+  {% empty %}
+    <div>No products available.</div>
+  {% endfor %}
+</div>
+
+<a href="{% url 'store:cart_detail' %}" class="button" style="margin-top: 20px;">View Cart</a>
+<a href="{% url 'store:checkout' %}" class="button" style="margin-top: 18px;">Proceed to Checkout</a>
+
+{% endblock %}

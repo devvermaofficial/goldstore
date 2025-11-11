@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}NLPLV Gold Store{% endblock %}</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f4f4;
+      color: #333;
+    }
+    header, footer {
+      background: #b88909;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    a {
+      color: #b88909;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button, input[type="submit"] {
+      background: #b88909;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    a:hover {
+    text-decoration: underline;
+  }
+
+  button:hover, a.button:hover, input[type="submit"]:hover {
+    background: #a07808;
+  }
+
+  a.button {
+    display: inline-block;
+    background: #b88909;
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  @media (max-width: 600px) {
+    .product-grid {
+      flex-direction: column;
+      align-items: center;
+    }
+    .product-card {
+      width: 90% !important;
+    }
+    header nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #b88909; color: white;">
+    <a href="{% url 'store:product_list' %}" style="color: #fff; font-weight: bold; font-size: 1.3em; text-decoration: none;">Sublime Gold Jewelry Store</a>
+    <nav>
+      <a href="{% url 'store:product_list' %}" style="color: #fff; margin-right: 15px; text-decoration: none;">Home</a>
+      <a href="{% url 'store:cart_detail' %}" style="color: #fff; margin-right: 15px; text-decoration: none;">Cart</a>
+      <a href="{% url 'store:checkout' %}" style="color: #fff; text-decoration: none;">Checkout</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    &copy; 2025 NLPLV Gold | Wadda, Pithoragarh
+  </footer>
+</body>
+</html>
